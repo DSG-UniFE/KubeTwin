@@ -25,8 +25,9 @@ same as with the reference conf, so round 2's results stay valid.
 4. [x] Figure of the front with the candidates: `fig_pareto_front.{pdf,png}`
    (`../plot_pareto_front.py`), in the paper as
    `img/ragbench_edge4_pareto_front.pdf`.
-5. [ ] After Bologna's runs: comparison as in ragbench
-   `results/multicluster_round2_20261126/`.
+5. [x] Bologna's runs (round 3, 27 November 2026), blind: mean within
+   +-1.6% for all five, p50-p95 within +-5%, ranking A < E < B < C < D kept;
+   ragbench `results/multicluster_round3_20261127/`.
 
 ## Optimizer change
 
