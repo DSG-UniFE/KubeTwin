@@ -25,9 +25,17 @@ same as with the reference conf, so round 2's results stay valid.
 4. [x] Figure of the front with the candidates: `fig_pareto_front.{pdf,png}`
    (`../plot_pareto_front.py`), in the paper as
    `img/ragbench_edge4_pareto_front.pdf`.
-5. [x] Bologna's runs (round 3, 27 November 2026), blind: mean within
-   +-1.6% for all five, p50-p95 within +-5%, ranking A < E < B < C < D kept;
-   ragbench `results/multicluster_round3_20261127/`.
+5. [x] Bologna's runs (round 3, 27 November 2026), blind, two campaigns:
+   - k6 on the laptop (ragbench `results/multicluster_round3_20261127/`):
+     mean within +-1.6%, but the laptop's clock jumped every ~31 s (~2% of
+     the requests shortened) and the laptop path adds ~50 ms per request.
+   - k6 on a VM next to cluster1 (ragbench
+     `results/multicluster_round3vm_20261128/`, the clean comparison): mean
+     A +8.5, B +7.7, C +3.0, D -1.9, E +5.2%; ranking A < E < B < C < D kept.
+     KubeTwin overestimates the less spread placements: to investigate.
+   - The laptop path is two round trips per request (new TCP connection
+     each time, ~2 x 25 ms), not the 30.1 ms of
+     `examples/ragbench_3c_2rtt_laptop.conf`.
 
 ## Optimizer change
 
