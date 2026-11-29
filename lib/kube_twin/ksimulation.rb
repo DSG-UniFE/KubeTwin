@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 require_relative "latency_manager"
+require_relative "placement_controller"
+require_relative "runtime_state_logger"
+require_relative "foreground_qos_recorder"
 
 require "json"
 require "logger"
@@ -28,6 +31,11 @@ module KUBETWIN
       @logger = opts[:logger] || Logger.new($stdout)
       @logger.level = opts[:log_level] || Logger::INFO
       @trace_requests = ENV["KUBETWIN_TRACE_REQUESTS"] == "1"
+      @runtime_state_dir = ENV["KUBETWIN_RUNTIME_STATE_DIR"]
+      @runtime_state_logger = nil
+      @placement_schedule_path = ENV["KUBETWIN_PLACEMENT_SCHEDULE"]
+      @placement_log_dir = ENV["KUBETWIN_PLACEMENT_LOG_DIR"] || ENV["KUBETWIN_RUNTIME_STATE_DIR"]
+      @placement_controller = nil
     end
 
     def new_event(type, data, time, destination)
@@ -640,6 +648,45 @@ module KUBETWIN
 
       cooldown_treshold = @configuration.end_time - @configuration.cooldown_duration.to_i
 
+      unless @runtime_state_dir.nil? || @runtime_state_dir.empty?
+        @runtime_state_logger = RuntimeStateLogger.new(
+          output_dir: @runtime_state_dir,
+          start_time: @start_time
+        )
+      end
+
+      # Placement controller v1 schedule
+      placement_interval_stats = Statistics.new
+      placement_interval_start = warmup_threshold
+
+      # Opt-in: foreground-only QoS, grouped by generated-request workload phase
+      # The existing global and per-workflow statistics remain unchanged
+
+      foreground_dir = ENV["KUBETWIN_FOREGROUND_QOS_DIR"]
+      foreground_qos = if foreground_dir && !foreground_dir.empty?
+        ForegroundQosRecorder.new(
+          output_dir: foreground_dir,
+          start_time: @start_time,
+        )
+      end
+
+      unless @placement_schedule_path.nil? || @placement_schedule_path.empty?
+        @placement_controller = PlacementController.new(
+          schedule_path: @placement_schedule_path,
+          services: @services,
+          cluster_repository: @cluster_repository,
+          scheduler: @kube_scheduler,
+          output_dir: @placement_log_dir,
+        )
+
+        @placement_controller.actions.each do |action|
+          action_time = @start_time + action[:time_s]
+          next unless action_time > @current_time && action_time < cooldown_treshold
+
+          new_event(Event::ET_PLACEMENT_CONTROL, action, action_time, nil)
+        end
+      end
+
       # get stats print
       unless @stats_print_interval.nil?
         new_event(Event::ET_STATS_PRINT, nil, warmup_threshold + @stats_print_interval,
@@ -978,6 +1025,8 @@ module KUBETWIN
 
             # collect request statistics
             stats.record_request(req, @current_time)
+            foreground_qos&.record(req, time: @current_time)
+            placement_interval_stats.record_request(req, @current_time) if @placement_controller
 
             # collect request statistics in per_workflow_and_customer_stats
             per_workflow_and_customer_stats[req.workflow_type_id][req.customer_id].record_request(req, @current_time)
@@ -1093,13 +1142,46 @@ module KUBETWIN
             new_event(Event::ET_HPA_CONTROL, [hname, hpa], @current_time + hpa.period_seconds, nil)
           end
 
+        when Event::ET_PLACEMENT_CONTROL
+          action = e.data
+
+          result = @placement_controller.apply!(
+            action,
+            simulation_time_s: @current_time - @start_time,
+            interval_start_s: placement_interval_start - @start_time,
+            interval_stats: placement_interval_stats
+          )
+
+          puts "**** Placement Control ****"
+          puts "time=#{@current_time - @start_time}s action=#{action[:name]} migrations=#{result[:moves]}"
+          puts "allocation=#{result[:after]}"
+          puts "***************************"
+
+          placement_interval_stats = Statistics.new
+          placement_interval_start = @current_time
+
         when Event::ET_END_OF_SIMULATION
+          @placement_controller&.log_terminal(
+            simulation_time_s: @current_time - @start_time,
+            interval_start_s: placement_interval_start - @start_time,
+            interval_stats: placement_interval_stats
+          )
+          @placement_controller&.close
+
           # FOR NOW KEEP PROCESSING REQUEST
           # puts "#{e.time}: end simulation"
           e = @event_queue.shift until @event_queue.empty?
 
           # print some stats (useful to track simulation data)
         when Event::ET_STATS_PRINT
+
+          # Runtime observability for trace-driven and offline-RL experiments.
+          # Log before resetting interval component statistics.
+          @runtime_state_logger&.log(
+            time: @current_time,
+            services: @services,
+            component_stats: hpa_component_stats
+          )
 
           # calculate the number of pods
           pods_n = ""
@@ -1151,6 +1233,9 @@ module KUBETWIN
 
       # puts "========== Simulation Finished =========="
       # puts "Finished after #{now - @configuration.end_time}"
+
+      foreground_qos&.write_csv
+      @runtime_state_logger&.close
 
       # Keep track of the number of pods per component and where they are allocated
       allocation_map = {}
@@ -1269,11 +1354,12 @@ module KUBETWIN
 
       puts "============================================================================="
       # Produce txt and JSON file with the bmap information
-      File.open("final_allocation.txt", "w") do |f|
+      allocation_dir = ENV.fetch("KUBETWIN_FINAL_ALLOCATION_DIR", ".")
+      File.open(File.join(allocation_dir, "final_allocation.txt"), "w") do |f|
         f.puts bmap
       end
 
-      File.write("final_allocation.json", JSON.pretty_generate(bmap))
+      File.write(File.join(allocation_dir, "final_allocation.json"), JSON.pretty_generate(bmap))
 
       mean_ttr = stats.mean
       # weighted_sum = mean_ttr + normalize_objective(replication_penalties, 0,

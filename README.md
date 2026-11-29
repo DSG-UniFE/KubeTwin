@@ -52,6 +52,12 @@ where example/use_case.conf is an example of a simulation environment configurat
 
 The examples directory contains a set of example configuration files. We highly recommend to take a look.
 
+## NOMS 2027 paper artifacts
+
+See the [paper results](noms_2027_results/README.md) and the
+[NOMS 2027 reproduction guide](README_NOMS_2027.md) for figure generation,
+holdout replay, and retraining.
+
 ## Publications
 
 We suggest the following Publications:

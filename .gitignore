@@ -46,3 +46,42 @@ doc/
 
 .python*
 /venv
+
+# Paper results and local experiment artifacts
+/experiment_archive/
+/paper_artifacts/
+/paper_runs/
+/kt_env/
+/.venv/
+/libtorch/
+/libtorch-*.zip
+__pycache__/
+/results
+/noms_2027_results/*
+!/noms_2027_results/README.md
+!/noms_2027_results/data/
+/noms_2027_results/data/*
+!/noms_2027_results/data/holdout_decisions.csv
+!/noms_2027_results/data/holdout_summary.csv
+!/noms_2027_results/data/service_operating_profile.csv
+!/noms_2027_results/data/dataset_action_coverage.csv
+!/noms_2027_results/data/validation_nll_by_seed.csv
+!/noms_2027_results/data/holdout_switch_comparisons.csv
+!/noms_2027_results/data/service_characterization.csv
+!/noms_2027_results/data/mdn_accuracy.csv
+!/noms_2027_results/data/mdn_test_metrics_by_window.csv
+!/noms_2027_results/data/mdn_window_splits.csv
+!/noms_2027_results/data/runtime_rps_accuracy.csv
+!/noms_2027_results/figures/
+/noms_2027_results/figures/*
+!/noms_2027_results/figures/*.pdf
+!/noms_2027_results/figures/*.png
+
+# Local Alibaba inputs and generated outputs
+/alibaba_traces_modeling/data/
+/alibaba_traces_modeling/generated/
+/alibaba_traces_modeling/.analysis_alibaba_trace/
+/alibaba_traces_modeling/.ipynb_checkpoints/
+!/alibaba_traces_modeling/reference/runtime_rps_observations.csv
+!/alibaba_traces_modeling/reference/runtime_rps_window_plan.csv
+!/alibaba_traces_modeling/reference/models/*_training_history.csv

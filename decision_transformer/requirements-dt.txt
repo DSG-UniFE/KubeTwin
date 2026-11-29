@@ -1,0 +1,2 @@
+# Additional dependency for DT beyond the existing BC PyTorch/NumPy/pandas environment.
+transformers==4.57.3

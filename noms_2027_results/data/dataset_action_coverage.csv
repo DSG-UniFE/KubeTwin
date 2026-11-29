@@ -1,0 +1,4 @@
+arm,trajectories,transitions,distinct_actions,effective_actions,singletons
+A_original,42,210,23,11.82,5
+B_scaled,78,390,34,13.10,7
+C_diversified,78,390,77,24.39,42

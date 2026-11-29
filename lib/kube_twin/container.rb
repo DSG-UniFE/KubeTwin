@@ -79,8 +79,16 @@ module KUBETWIN
     def current_rps
       return @rps if @arrival_times.empty?
 
-      window = 10.0 # 10 second window
+      #match the temporal granularity of Alibaba providerRPC_MCR
+      window = 60.0 # 10 second window
       now = @arrival_times.last || 0
+      
+      # Do not estimate RPS before a complete observation window is available.
+      # Until then, use the configured RPS as bootstrap.
+      observation_span = now - @arrival_times.first
+      return @rps if observation_span < window
+
+      # Calculate the cutoff time for the current window
       cutoff = now - window
 
       @arrival_window_head += 1 while @arrival_window_head < @arrival_times.length &&
@@ -90,7 +98,7 @@ module KUBETWIN
       return @rps if recent_count < 2
 
       # RPS = number of arrivals in window / window duration
-      recent_count / window
+      recent_count.to_f / window
     end
 
     def trim_old_arrivals(time)
@@ -105,6 +113,11 @@ module KUBETWIN
       @arrival_times = @arrival_times[trim_count..] || []
       @arrival_window_head = [@arrival_window_head - trim_count, 0].max
       @arrival_retention_head = 0
+    end
+
+    # Rebind a running container while preserving requests/RPS history.
+    def rebind_container(node)
+      @node = node
     end
 
     def utilization

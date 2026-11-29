@@ -1,0 +1,22 @@
+{
+  "alibaba_S0": {
+    "edge": 1,
+    "fog": 1,
+    "cloud": 1
+  },
+  "alibaba_S1": {
+    "edge": 2,
+    "fog": 1,
+    "cloud": 1
+  },
+  "alibaba_S3": {
+    "edge": 3,
+    "fog": 3,
+    "cloud": 2
+  },
+  "alibaba_S4": {
+    "edge": 2,
+    "fog": 2,
+    "cloud": 2
+  }
+}

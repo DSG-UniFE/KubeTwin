@@ -1,0 +1,54 @@
+{
+  "algorithm": "pref_feasible",
+  "behavior_replica": 0,
+  "behavior_seed": 433693204,
+  "block_id": 0,
+  "candidates": 48,
+  "capacities": {
+    "cloud": {
+      "cpu": 4000,
+      "memory": 8192
+    },
+    "edge": {
+      "cpu": 1000,
+      "memory": 1024
+    },
+    "fog": {
+      "cpu": 1500,
+      "memory": 2048
+    }
+  },
+  "exploration_probability": 0.15,
+  "note": "Heuristic proxy policy, NOT an offline-trained agent or Pareto-optimal expert",
+  "preference": [
+    0.9,
+    0.05,
+    0.05
+  ],
+  "preference_label": "latency",
+  "replicas": {
+    "alibaba_S0": 3,
+    "alibaba_S1": 4,
+    "alibaba_S3": 8,
+    "alibaba_S4": 6
+  },
+  "requests": {
+    "alibaba_S0": {
+      "cpu": 100,
+      "memory": 100
+    },
+    "alibaba_S1": {
+      "cpu": 100,
+      "memory": 100
+    },
+    "alibaba_S3": {
+      "cpu": 100,
+      "memory": 100
+    },
+    "alibaba_S4": {
+      "cpu": 100,
+      "memory": 100
+    }
+  },
+  "temperature": 0.03
+}

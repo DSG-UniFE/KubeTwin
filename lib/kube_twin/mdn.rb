@@ -57,7 +57,8 @@ module KUBETWIN
       rmax = scaler["rps_max"]
       return 0.0 if (rmax - rmin) < 1e-8
 
-      (rps - rmin) / (rmax - rmin)
+      normalized = (rps - rmin) / (rmax - rmin)
+      [[normalized, 0.0].max, 1.0].min
     end
 
     def normalize_rps(rps)

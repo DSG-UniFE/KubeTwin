@@ -47,6 +47,11 @@ module KUBETWIN
       # "Pod started successfully"
     end
 
+    def rebind_node(node)
+      @node = node
+      @container.rebind_container(node)
+    end
+
     def deactivate_pod
       @status = Pod::POD_PENDING
       # then container will continue processing queued requests
