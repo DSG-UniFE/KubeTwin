@@ -42,7 +42,8 @@ module KUBETWIN
 			metrics = (0...@runs).map do |i|
 				sim = KUBETWIN::KSimulation.new(configuration: @sim_conf,
 				                                evaluator: KUBETWIN::Evaluator.new(@sim_conf),
-				                                random_seed: @seed && @seed + i)
+				                                random_seed: @seed && @seed + i,
+				                                write_final_allocation: false)
 				sim.evaluate_allocation_multiobjective(rss, nil, nil, nil, nil, replicas_mapping)
 			end
 			# mean_ttr nil: the allocation does not fit (see optimize)
@@ -93,8 +94,21 @@ module KUBETWIN
 			replicas_mapping
 		end
 
-		def optimize(num_iterations: 10, population_size: 40)
+		# workers: evaluations of a generation in that many child processes
+		# (MHL::ParallelEvaluation; 1 = sequential). search_seed: seed of the
+		# solver's own random choices (initial population, crossover,
+		# mutation, selection); with it and the simulation seed the front is
+		# reproducible, and the same for any number of workers.
+		def optimize(num_iterations: 10, population_size: 40, workers: 1, search_seed: nil)
+			parent_pid = Process.pid
+			# both need ruby-mhl with seeded solvers and MHL::ParallelEvaluation
+			# (branch seeded-search); an older mhl would silently ignore them
+			if (workers > 1 || search_seed) && !defined?(MHL::ParallelEvaluation)
+				@logger.warn('this mhl ignores workers and search_seed: sequential, unseeded search')
+			end
 			to_optimize = lambda do |component_allocation|
+				# in a child process: keep the simulation's output off the terminal
+				$stdout.reopen(File::NULL) if Process.pid != parent_pid
 				component_allocation = component_allocation.map(&:to_i)
 
 				new_rss, = encode_replicas_set(component_allocation[0...@n_ms])
@@ -124,11 +138,12 @@ module KUBETWIN
 				},
 				logger: @ga_logger,
 				log_level: :info,
-				exit_condition: ->(iteration, _) { iteration > num_iterations }
+				exit_condition: ->(iteration, _) { iteration > num_iterations },
+				seed: search_seed
 			}
 
 			solver = MHL::NSGA2Solver.new(solver_conf)
-			pareto_front = solver.solve(to_optimize, { concurrent: false })
+			pareto_front = solver.solve(to_optimize, { concurrent: false, processes: workers })
 			csv_path = export_pareto_front_csv(pareto_front)
 			csv_path_json = export_pareto_solution_allocations_json(pareto_front)
 

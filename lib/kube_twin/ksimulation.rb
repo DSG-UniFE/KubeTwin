@@ -43,6 +43,9 @@ module KUBETWIN
       @microservice_mdn = {}
       @mapping = nil
       @logger = opts[:logger] || Logger.new(STDOUT)
+      # false: do not write final_allocation.{txt,json} in the current
+      # directory at every evaluation (the optimizer exports from bmap)
+      @write_final_allocation = opts.fetch(:write_final_allocation, true)
       @logger.level = opts[:log_level] || Logger::INFO
       @trace_requests = ENV['KUBETWIN_TRACE_REQUESTS'] == '1'
       # seed of Ruby's global RNG for one evaluation (see evaluate_allocation);
@@ -1352,12 +1355,14 @@ module KUBETWIN
 
       puts '============================================================================='
       # Produce txt and JSON file with the bmap information
-      File.open('final_allocation.txt', 'w') do |f|
-        f.puts bmap
-      end
+      if @write_final_allocation
+        File.open('final_allocation.txt', 'w') do |f|
+          f.puts bmap
+        end
 
-      File.open('final_allocation.json', 'w') do |f|
-        f.write(JSON.pretty_generate(bmap))
+        File.open('final_allocation.json', 'w') do |f|
+          f.write(JSON.pretty_generate(bmap))
+        end
       end
 
       mean_ttr = stats.mean

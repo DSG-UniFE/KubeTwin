@@ -11,12 +11,14 @@ rescue LoadError
 end
 require 'optparse'
 
-options = { generations: 10, population: 40, runs: 1, seed: nil }
+options = { generations: 10, population: 40, runs: 1, seed: nil, search_seed: nil, workers: 1 }
 OptionParser.new do |o|
   o.on('--generations N', Integer, 'NSGA-II generations (default 10)') { |v| options[:generations] = v }
   o.on('--population N', Integer, 'population size (default 40)') { |v| options[:population] = v }
   o.on('--runs N', Integer, 'simulations per allocation, averaged (default 1)') { |v| options[:runs] = v }
   o.on('--seed N', Integer, "base seed of pod choice and MDN sampling (default: the config's seeds[:random_choices])") { |v| options[:seed] = v }
+  o.on('--search-seed N', Integer, 'seed of NSGA-II (initial population, crossover, mutation, selection); default: unseeded') { |v| options[:search_seed] = v }
+  o.on('--workers N', Integer, 'evaluate each generation in N processes (default 1; 0 = number of CPUs)') { |v| options[:workers] = v }
 end.parse!
 
 def do_abort(message)
@@ -24,7 +26,7 @@ def do_abort(message)
       |#{message}
       |
       |Usage:
-      |    #{File.basename(__FILE__)} simulator_config_file [--generations N] [--population N] [--runs N] [--seed N]
+      |    #{File.basename(__FILE__)} simulator_config_file [--generations N] [--population N] [--runs N] [--seed N] [--search-seed N] [--workers N]
       |
   EOS
 end
@@ -43,6 +45,9 @@ end
 # This one instead takes decision per replica, not per microservice type
 #koptim = KUBETWIN::KOptimizerACM2.new(ARGV[0])
 koptim = KUBETWIN::KOptimizerMultiobjective.new(ARGV[0], runs: options[:runs], seed: options[:seed])
-koptim.optimize(num_iterations: options[:generations], population_size: options[:population])
+require 'etc'
+workers = options[:workers].zero? ? Etc.nprocessors : options[:workers]
+koptim.optimize(num_iterations: options[:generations], population_size: options[:population],
+                workers: [[workers, 1].max, 2 * options[:population]].min, search_seed: options[:search_seed])
 
 exit 0
