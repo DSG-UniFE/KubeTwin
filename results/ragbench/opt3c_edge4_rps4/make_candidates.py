@@ -2,6 +2,10 @@
 
     python make_candidates.py            -> non-dominated check + allocations_bologna_edge4_rps4.json
     python make_candidates.py --fill     -> also fills p50-p99 from reeval/kt_percentiles_candidates.csv
+    python make_candidates.py --under800 [--fill]
+                                         -> second set (mean TTR below 800 ms, three spreading
+                                            levels): allocations_bologna_edge4_rps4_under800.json,
+                                            percentiles from reeval/kt_percentiles_under800.csv
 """
 import csv
 import glob
@@ -18,6 +22,15 @@ CANDIDATES = [  # solution_id, letter, role
     (22, "D", "Most spread, 17 replicas"),
     (3, "E", "Fewest replicas (15)"),
 ]
+OUT, PCT = "allocations_bologna_edge4_rps4.json", "reeval/kt_percentiles_candidates.csv"
+if "--under800" in sys.argv:
+    # decision: mean response time below 800 ms; one solution per spreading level
+    CANDIDATES = [
+        (24, "F", "Below 800 ms, Gini about 0.3 (22 replicas)"),
+        (36, "G", "Below 800 ms, Gini between 0.3 and 0.6 (18 replicas)"),
+        (47, "H", "Below 800 ms, Gini about 0.7, slightly slower than A (17 replicas)"),
+    ]
+    OUT, PCT = "allocations_bologna_edge4_rps4_under800.json", "reeval/kt_percentiles_under800.csv"
 
 rows = [r for r in csv.DictReader(open(HERE / "reeval/reeval_10seeds.csv")) if r["solution_id"].isdigit()]
 obj = {int(r["solution_id"]): (float(r["reeval_ttr_ms"]), float(r["spreading"]), int(r["total_replicas"]))
@@ -40,7 +53,7 @@ sd = {int(r["solution_id"]): float(r["reeval_sd_ms"]) for r in rows}
 pct = {}
 if "--fill" in sys.argv:
     per = {}
-    for r in csv.DictReader(open(HERE / "reeval/kt_percentiles_candidates.csv")):
+    for r in csv.DictReader(open(HERE / PCT)):
         per.setdefault(int(r["solution_id"]), []).append(r)
     for sid, rs in per.items():
         pct[sid] = {f"{k}_ms": round(statistics.mean(float(r[f"{k}_ms"]) for r in rs), 1)
@@ -59,5 +72,5 @@ for sid, letter, role in CANDIDATES:
                       "gini": obj[sid][1], "total_replicas": obj[sid][2], **pct.get(sid, {})},
         "microservice_allocation": a,
     })
-json.dump(out, open(HERE / "allocations_bologna_edge4_rps4.json", "w"), indent=1)
-print("written allocations_bologna_edge4_rps4.json")
+json.dump(out, open(HERE / OUT, "w"), indent=1)
+print("written", OUT)

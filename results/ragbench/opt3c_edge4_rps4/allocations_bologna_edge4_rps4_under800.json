@@ -1,0 +1,131 @@
+[
+ {
+  "solution_id": 24,
+  "candidate": "F",
+  "role": "Below 800 ms, Gini about 0.3 (22 replicas)",
+  "predicted": {
+   "rps": 4,
+   "mean_ttr_ms": 759.7,
+   "mean_ttr_sd_ms_10_seeds": 15.0,
+   "gini": 0.31,
+   "total_replicas": 22,
+   "p50_ms": 686.1,
+   "p90_ms": 1071.9,
+   "p95_ms": 1253.8,
+   "p99_ms": 1682.1
+  },
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 6,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "embedder": {
+    "cluster1": 2,
+    "cluster2edge": 2,
+    "cluster3edge": 0
+   },
+   "vector-search": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": 36,
+  "candidate": "G",
+  "role": "Below 800 ms, Gini between 0.3 and 0.6 (18 replicas)",
+  "predicted": {
+   "rps": 4,
+   "mean_ttr_ms": 704.6,
+   "mean_ttr_sd_ms_10_seeds": 5.9,
+   "gini": 0.57,
+   "total_replicas": 18,
+   "p50_ms": 629.0,
+   "p90_ms": 1021.3,
+   "p95_ms": 1175.0,
+   "p99_ms": 1577.2
+  },
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 5,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "embedder": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "vector-search": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": 47,
+  "candidate": "H",
+  "role": "Below 800 ms, Gini about 0.7, slightly slower than A (17 replicas)",
+  "predicted": {
+   "rps": 4,
+   "mean_ttr_ms": 692.3,
+   "mean_ttr_sd_ms_10_seeds": 11.5,
+   "gini": 0.68,
+   "total_replicas": 17,
+   "p50_ms": 616.7,
+   "p90_ms": 1019.5,
+   "p95_ms": 1175.5,
+   "p99_ms": 1550.9
+  },
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 4,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "embedder": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "vector-search": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   }
+  }
+ }
+]
