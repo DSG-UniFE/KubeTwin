@@ -48,6 +48,37 @@ To run the KubeTwin on a simple scenario bundler simply digit:
 
 where example/use_case.conf is an example of a simulation environment configuration. For a full reference on how to write the various sections of a configuration file (topology, workflows, request generation, microservice types, scaling policies, ...), see [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
+## Placement optimization
+
+`bin/optimizer_optimuum` searches the placements of a federation with
+NSGA-II (ruby-mhl), on three objectives evaluated by the simulator: mean
+response time, replica spreading (normalized Gini) and total replicas. The
+configuration needs a `federation` section (clusters, capacities,
+latencies). Run it from a working directory: it writes `pareto_front_*.csv`,
+`final_allocation_multi_objective_*.json` and its log there.
+
+    bundle exec bin/optimizer_optimuum examples/ragbench_3c_2rtt_client_edge4.conf \
+      --generations 30 --population 60 --seed 12345 --search-seed 1 --workers 8
+
+- `--generations N`, `--population N`: NSGA-II budget (defaults 10, 40).
+- `--runs N`: simulations per evaluated allocation, averaged (default 1).
+- `--seed N`: seed of the simulations (pod choice, service-time sampling);
+  default: the configuration's `seeds[:random_choices]`.
+- `--search-seed N`: seed of NSGA-II's own random choices (initial
+  population, crossover, mutation, selection); default: unseeded.
+- `--workers N`: evaluate each generation in N processes (0 = all CPUs).
+  Simulations are CPU-bound, so threads would not run in parallel; each
+  evaluation runs in a forked process instead.
+
+With `--seed` and `--search-seed` a run is reproducible, and gives the same
+front with any number of workers. `--search-seed` and `--workers` need
+ruby-mhl master >= 87b8603; an older mhl ignores them with a warning.
+
+`tools/seeded_optimizer/` holds a prototype that starts NSGA-II from a
+population containing heuristic placements (co-location, spread, an
+approximation of the Kubernetes scheduler, Karmada's aggregated division),
+with a script to compare fronts by hypervolume.
+
 ## Examples
 
 The examples directory contains a set of example configuration files. We highly recommend to take a look.
