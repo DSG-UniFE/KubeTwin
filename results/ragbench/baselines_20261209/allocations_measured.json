@@ -1,0 +1,742 @@
+[
+ {
+  "solution_id": "default_r1_24",
+  "strategy": "default",
+  "round": 1,
+  "solution": 24,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 3,
+    "cluster2edge": 3,
+    "cluster3edge": 3
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r1_36",
+  "strategy": "default",
+  "round": 1,
+  "solution": 36,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster3edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 2,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r1_47",
+  "strategy": "default",
+  "round": 1,
+  "solution": 47,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 1,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r2_24",
+  "strategy": "default",
+  "round": 2,
+  "solution": 24,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster3edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 3,
+    "cluster2edge": 3,
+    "cluster3edge": 3
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r2_36",
+  "strategy": "default",
+  "round": 2,
+  "solution": 36,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster3edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 2,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r2_47",
+  "strategy": "default",
+  "round": 2,
+  "solution": 47,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 1,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r3_24",
+  "strategy": "default",
+  "round": 3,
+  "solution": 24,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 3,
+    "cluster2edge": 3,
+    "cluster3edge": 3
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r3_36",
+  "strategy": "default",
+  "round": 3,
+  "solution": 36,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster3edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 2,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "default_r3_47",
+  "strategy": "default",
+  "round": 3,
+  "solution": 47,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 1,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 1,
+    "cluster2edge": 1,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r1_24",
+  "strategy": "topology",
+  "round": 1,
+  "solution": 24,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster1"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 1,
+    "cluster2edge": 4,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 2,
+    "cluster3edge": 0
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r1_36",
+  "strategy": "topology",
+  "round": 1,
+  "solution": 36,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster1"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r1_47",
+  "strategy": "topology",
+  "round": 1,
+  "solution": 47,
+  "errors_window": 286,
+  "guardrail": [
+   "cluster3edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 4,
+    "cluster3edge": 1
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r2_24",
+  "strategy": "topology",
+  "round": 2,
+  "solution": 24,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster1"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 1,
+    "cluster2edge": 4,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 1,
+    "cluster2edge": 0,
+    "cluster3edge": 2
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r2_36",
+  "strategy": "topology",
+  "round": 2,
+  "solution": 36,
+  "errors_window": 87,
+  "guardrail": [
+   "cluster1"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 4,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r2_47",
+  "strategy": "topology",
+  "round": 2,
+  "solution": 47,
+  "errors_window": 160,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r3_24",
+  "strategy": "topology",
+  "round": 3,
+  "solution": 24,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster1"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 1,
+    "cluster2edge": 4,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 1,
+    "cluster2edge": 2,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r3_36",
+  "strategy": "topology",
+  "round": 3,
+  "solution": 36,
+  "errors_window": 79,
+  "guardrail": [
+   "cluster1"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 4,
+    "cluster3edge": 2
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r3_47",
+  "strategy": "topology",
+  "round": 3,
+  "solution": 47,
+  "errors_window": 323,
+  "guardrail": [
+   "cluster3edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 4,
+    "cluster3edge": 1
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 2
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r4_47",
+  "strategy": "topology",
+  "round": 4,
+  "solution": 47,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   }
+  }
+ },
+ {
+  "solution_id": "topology_r5_47",
+  "strategy": "topology",
+  "round": 5,
+  "solution": 47,
+  "errors_window": 0,
+  "guardrail": [
+   "cluster2edge"
+  ],
+  "microservice_allocation": {
+   "gateway": {
+    "cluster1": 0,
+    "cluster2edge": 1,
+    "cluster3edge": 4
+   },
+   "embedder": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "vector-search": {
+    "cluster1": 0,
+    "cluster2edge": 2,
+    "cluster3edge": 1
+   },
+   "reranker": {
+    "cluster1": 2,
+    "cluster2edge": 0,
+    "cluster3edge": 1
+   },
+   "llm-generate": {
+    "cluster1": 2,
+    "cluster2edge": 1,
+    "cluster3edge": 0
+   }
+  }
+ }
+]
